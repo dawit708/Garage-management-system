@@ -1,0 +1,333 @@
+/* ==========================================
+   🎫 ULTRA-MODERN TICKETS WORKSPACE THEME
+   ========================================== */
+
+:root {
+    --surface: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --brand-primary: #3b82f6;
+    --brand-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    --shadow-premium: 0 10px 25px -5px rgba(15, 23, 42, 0.04), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    --shadow-modal: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+    --radius-lg: 16px;
+    --radius-md: 12px;
+}
+
+/* 🚀 FIX: ማስተር መያዣ (ከሳይድባሩ ጋር ፍጹም 100% እንዲገጠም የተስተካከለ) */
+.tickets-container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ✨ Header ማስተካከያ */
+.tickets-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e2e8f0;
+    box-sizing: border-box;
+}
+
+.tickets-header h2 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    position: relative;
+}
+
+.tickets-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: -25px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: var(--brand-gradient);
+    border-radius: 10px;
+}
+
+/* Actions Controls */
+.tickets-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.search-input {
+    padding: 14px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    width: 340px;
+    font-size: 14px;
+    outline: none;
+    background-color: var(--surface);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: all 0.2s ease;
+}
+
+.search-input:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+/* 🚀 + Add Ticket ማራኪ አዝራር */
+.btn-add-ticket {
+    background: var(--brand-gradient);
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.btn-add-ticket:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* 📊 ፕሪሚየም የሰንጠረዥ ማሸጊያ (Sleek Table UI) */
+.tickets-table-wrapper {
+    background-color: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-premium);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    overflow-x: auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tickets-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tickets-table th {
+    background-color: #fafafa;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tickets-table tr {
+    transition: background-color 0.2s ease;
+}
+
+.tickets-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.tickets-table td {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.id-cell {
+    font-weight: 700;
+    color: var(--brand-primary);
+}
+
+.font-semibold-cell {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.unassigned-text {
+    background-color: #f1f5f9;
+    color: #64748b;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* 🎨 ቪብራንት የባጅ ቀለሞች (Dynamic Glowing Badges) */
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    text-transform: uppercase;
+}
+
+.status-badge.pending {
+    background-color: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.status-badge.in-progress {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.status-badge.completed {
+    background-color: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.status-badge.picked-up {
+    background-color: #f8fafc;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+
+/* 💎 የመረጃ መሙያ ፎርም (Modern Glassy Modal) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.modal-content.tickets-modal {
+    background-color: var(--surface);
+    width: 680px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: var(--radius-lg);
+    padding: 35px;
+    box-shadow: var(--shadow-modal);
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.form-group {
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.modal-content select,
+.modal-content textarea {
+    padding: 14px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    color: var(--text-main);
+    background-color: #ffffff;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.modal-content select:focus,
+.modal-content textarea:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+/* 🚀 ባለ 5 መስመር ሰሌክሽን ቦክስ ማሳመሪያ */
+.modal-content select.service-select-box {
+    height: 140px !important;
+}
+
+.modal-content select.service-select-box option {
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+}
+
+/* Buttons inside Modal */
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.btn-cancel {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: none;
+    padding: 14px 24px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-save {
+    background: var(--brand-gradient);
+    color: #ffffff;
+    border: none;
+    padding: 14px 30px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+/* Table Action Buttons */
+.btn-edit {
+    background-color: #eff6ff;
+    color: var(--brand-primary);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-delete {
+    background-color: #fef2f2;
+    color: #ef4444;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 6px;
+}

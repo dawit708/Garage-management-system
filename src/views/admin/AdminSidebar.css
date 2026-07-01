@@ -1,0 +1,156 @@
+/* ==========================================
+   ⚙️ MASTER LAYOUT ARCHITECTURE (የተስተካከለው)
+   ========================================== */
+
+/* 🚀 FIX: ሙሉ የዳሽቦርዱን ገጽ ፍጹም Flexbox የሚያደርግ መሪ ሞተር */
+.admin-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #f1f5f9; /* ዘመናዊው Light Gray ጀርባ */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 👥 SIDEBAR COMPONENT (የግራ ጎን ፓነል) */
+.admin-sidebar {
+    width: 280px;
+    min-width: 280px; /* ስፋቱ እንዳይቀንስ ማስገደጃ */
+    background: linear-gradient(180deg, #1a2a3a 0%, #0f1a24 100%);
+    color: white;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    box-shadow: 4px 0 15px rgba(15, 23, 42, 0.08);
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+/* 🚀 FIX: የቀኝ ጎን ዋና የስራ ቦታ (ይዘቶች በሙሉ እዚህ ውስጥ ነው የሚታዩት) */
+.admin-content {
+    flex-grow: 1;
+    width: calc(100% - 280px); /* ከሳይድባሩ ውጪ ያለውን ሙሉ ቦታ ይሰጠዋል */
+    min-height: 100vh;
+    background-color: #f1f5f9;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   ✨ SIDEBAR INTERNAL ELEMENTS STYLING
+   ========================================== */
+
+.admin-sidebar h2 {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #2c4a6e;
+    padding-bottom: 15px;
+    letter-spacing: -0.5px;
+}
+
+.admin-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-sidebar button {
+    background: transparent;
+    border: none;
+    color: #cbd5e0;
+    padding: 12px 18px;
+    text-align: left;
+    font-size: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.admin-sidebar button:hover {
+    background: #2c4a6e;
+    color: white;
+    transform: translateX(5px);
+}
+
+.admin-sidebar button.active {
+    background: #2c6e9e;
+    color: white;
+    box-shadow: 0 4px 10px rgba(44, 110, 158, 0.3);
+}
+
+.admin-sidebar .signout {
+    margin-top: 40px;
+    background: #b91c1c;
+    color: white;
+    justify-content: center;
+}
+
+.admin-sidebar .signout:hover {
+    background: #991b1b;
+    transform: none;
+}
+
+/* 📦 PLACEHOLDER CARD SYSTEM */
+.placeholder {
+    background: white;
+    padding: 50px;
+    text-align: center;
+    color: #64748b;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    margin: 40px;
+}
+
+/* ==========================================
+   📱 RESPONSIVE BREAKPOINTS (FOR MOBILE screens)
+   ========================================== */
+@media (max-width: 1024px) {
+    .admin-layout {
+        flex-direction: column; /* በሞባይል ላይ ሳይድባሩ ወደ ላይ ይወጣል */
+    }
+    .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+    }
+    .admin-sidebar h2 {
+        font-size: 18px;
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    .admin-sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .admin-sidebar button {
+        padding: 8px 14px;
+        font-size: 13px;
+        gap: 6px;
+    }
+    .admin-sidebar .signout {
+        margin-top: 0;
+    }
+    .admin-content {
+        width: 100%;
+    }
+}

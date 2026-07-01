@@ -1,0 +1,99 @@
+.employee-sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #2d4a3e 0%, #1a3329 100%);
+    color: white;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.employee-sidebar h2 {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #4a7c6b;
+    padding-bottom: 15px;
+}
+
+.employee-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.employee-sidebar button {
+    background: transparent;
+    border: none;
+    color: #d1e0db;
+    padding: 12px 18px;
+    text-align: left;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+}
+
+.employee-sidebar button:hover {
+    background: #4a7c6b;
+    color: white;
+    transform: translateX(5px);
+}
+
+.employee-sidebar button.active {
+    background: #5a9e88;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.employee-sidebar .signout {
+    margin-top: 40px;
+    background: #b91c1c;
+    color: white;
+    justify-content: center;
+}
+
+.employee-sidebar .signout:hover {
+    background: #991b1b;
+    transform: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .employee-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 15px;
+    }
+    .employee-sidebar h2 {
+        font-size: 18px;
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+    .employee-sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    .employee-sidebar button {
+        padding: 6px 12px;
+        font-size: 12px;
+        gap: 6px;
+    }
+    .employee-sidebar .signout {
+        margin-top: 0;
+    }
+}

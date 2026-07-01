@@ -1,0 +1,48 @@
+.report-container
+ { max-width: 500px; 
+    margin: 20px auto;
+     padding: 25px; 
+     background: #fff; 
+     border-radius: 12px; 
+     box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    }
+.report-form 
+    { display: flex;
+     flex-direction: column; 
+     gap: 15px; }
+select, input, textarea { 
+    padding: 12px;
+     border: 1px solid #ddd; 
+     border-radius: 8px;
+      width: 100%; 
+      box-sizing: 
+      border-box; 
+      font-size: 16px; }
+button {
+     padding: 12px; 
+     background: #007bff;
+      color: white; 
+      border: none; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-weight: bold; }
+button:hover 
+{ background: #0056b3; }
+.report-table 
+{ width:100%; 
+    margin-top: 20px; 
+    border-collapse: collapse; }
+th, td { padding: 12px;
+     border-bottom: 1px solid #eee; 
+     text-align: left; }
+.report-container {
+    width: 600px; 
+}
+@media screen and (max-width: 600px) {
+    .report-container {
+        width: 95%; 
+    }
+    input, select, textarea {
+        font-size: 16px; 
+    }
+}
